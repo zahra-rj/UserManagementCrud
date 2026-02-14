@@ -1,0 +1,93 @@
+﻿@using cruduserexe.ViewModel
+@model UserIndexViewModel
+@{
+    ViewData["Title"] = "لیست کاربران";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+
+    <h2>لیست کاربران</h2>
+
+    <p>
+        <a asp-controller="user" asp-action="Create" class="btn btn-success">افزودن کاربر جدید</a>
+    </p>
+</div>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>نام و نام خانوادگی</th>
+            <th>ایمیل</th>
+            <th>شماره تماس</th>
+            <th>سن</th>
+            <th>جنسیت</th>
+            <th style="width:180px">عملیات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            var test = Model;
+        }
+        @foreach (var item in Model.Users)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Email</td>
+                <td>@item.PhoneNumber</td>
+                <td>@item.Age</td>
+                <td>@item.Gender</td>
+                <td>
+                    <a asp-action="Update"
+                       asp-route-id="@item.Id"
+                       class="btn btn-warning btn-sm">
+                        ویرایش
+                    </a>
+                    <a asp-action="Delete"
+                       asp-route-id="@item.Id"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('آیا از حذف این کاربر مطمئن هستید؟');">
+                        حذف
+                    </a>
+                </td>
+
+            </tr>
+
+        }
+    </tbody>
+</table>
+
+<nav>
+    <ul class="pagination">
+
+        <!-- قبلی -->
+        <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
+            <a class="page-link"
+               asp-action="Index"
+               asp-route-page="@(Model.CurrentPage - 1)">
+                قبلی
+            </a>
+        </li>
+
+        <!-- شماره صفحات -->
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <li class="page-item @(Model.CurrentPage == i ? "active" : "")">
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-page="@i">
+                    @i
+                </a>
+            </li>
+        }
+
+        <!-- بعدی -->
+        <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+            <a class="page-link"
+               asp-action="Index"
+               asp-route-page="@(Model.CurrentPage + 1)">
+                بعدی
+            </a>
+        </li>
+
+    </ul>
+</nav>
